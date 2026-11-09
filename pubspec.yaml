@@ -1,0 +1,36 @@
+name: cgpa_calculator
+description: An offline GPA and CGPA calculator for university students.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/
+
+flutter_launcher_icons:
+  android: true
+  image_path: assets/branding/app_icon_512.png
+  adaptive_icon_background: "#14213D"
+  adaptive_icon_foreground: assets/branding/app_icon_512.png
+
+flutter_native_splash:
+  color: "#F5F7FC"
+  image: assets/branding/app_icon_512.png
+  android: true
+  ios: false
