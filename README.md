@@ -1,13 +1,14 @@
 # GradePoint — CGPA Calculator
 
-A minimal offline Flutter application for calculating semester GPA and cumulative CGPA.
+An offline Flutter application for calculating semester GPA and cumulative CGPA from student marks.
 
 ## Included
-- GPA calculation weighted by subject credit hours
+- GPA calculation from marks, total marks, and credit hours
 - CGPA calculation weighted by semester credit hours
+- Configurable percentage for a 4.0 GPA (for example 80%, 90%, or 95%)
 - Add/remove subjects
 - Local semester history
-- Editable grade-point scale
+- Support for existing saved grade-based semester records
 - Light and system dark theme support
 - Basic input validation
 - Calculation unit tests
@@ -43,16 +44,16 @@ A production release must be signed with a keystore owned and securely backed up
 ## Important before publishing
 This is a starter release package, not a certification that Google Play will approve the app. You must:
 1. Review the Android application ID (`com.innovexa.gradepoint`) and target SDK against current Play requirements.
-3. Configure release signing.
-4. Run tests and manually test on supported Android devices.
-5. Replace the privacy policy placeholder contact email with an address you control and publish it at a public HTTPS URL.
-6. Complete Play Console declarations accurately (Data safety, content rating, target audience, ads, app access).
-7. Provide real screenshots captured from the running app.
-8. Complete closed testing / production access requirements applicable to your developer account.
+2. Configure release signing.
+3. Run tests and manually test on supported Android devices.
+4. Replace the privacy policy placeholder contact email with an address you control and publish it at a public HTTPS URL.
+5. Complete Play Console declarations accurately (Data safety, content rating, target audience, ads, app access).
+6. Provide real screenshots captured from the running app.
+7. Complete closed testing / production access requirements applicable to your developer account.
 
 ## Known limitations to review before production
 - Local data uses SharedPreferences. It is suitable for small personal records but is not encrypted or backed up.
 - Recalculating and saving a semester with the same name replaces the prior record with that name. Consider using a unique semester identifier in a later iteration.
-- Changing grading scale does not retroactively recalculate saved semester GPAs.
-- Grade scale currently supports editing existing grades; adding/removing grade labels is not included.
+- Changing the percentage cutoff applies to future GPA calculations; saved semester GPAs are not recalculated.
+- Marks are converted proportionally to a 4.0 scale and capped at 4.0. Confirm this matches your university's intermediate-grade policy.
 - The privacy policy is a template and must be reviewed and hosted by the publisher.
