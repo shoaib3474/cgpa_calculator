@@ -28,6 +28,10 @@ flutter test
 flutter run -d chrome
 ```
 
+In debug mode, the app includes Device Preview controls for trying different
+phone and tablet sizes, orientations, text scales, locales, and themes. The
+preview is automatically disabled in release builds.
+
 For Android, connect a device with USB debugging enabled or start an Android
 emulator, then run `flutter run -d <device-id>`. Accept Android SDK licenses
 with `flutter doctor --android-licenses` when prompted by Flutter.

@@ -1,4 +1,6 @@
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'screens/home_screen.dart';
 import 'services/storage_service.dart';
 import 'utils/app_theme.dart';
@@ -6,7 +8,12 @@ import 'utils/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await StorageService.instance.init();
-  runApp(const CgpaCalculatorApp());
+  runApp(
+    DevicePreview(
+      enabled: kDebugMode,
+      builder: (context) => const CgpaCalculatorApp(),
+    ),
+  );
 }
 
 class CgpaCalculatorApp extends StatelessWidget {
@@ -17,6 +24,8 @@ class CgpaCalculatorApp extends StatelessWidget {
     return MaterialApp(
       title: 'GradePoint',
       debugShowCheckedModeBanner: false,
+      locale: DevicePreview.locale(context),
+      builder: DevicePreview.appBuilder,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
