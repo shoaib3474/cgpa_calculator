@@ -36,14 +36,26 @@ For Android, connect a device with USB debugging enabled or start an Android
 emulator, then run `flutter run -d <device-id>`. Accept Android SDK licenses
 with `flutter doctor --android-licenses` when prompted by Flutter.
 
-## Build release bundle
+## Build signed Android release
+
+The Android release signing configuration uses `android/key.properties` and
+`android/app/upload-keystore.jks`. Both are intentionally excluded from source
+control. Keep secure backups of the keystore and its passwords; losing them
+can prevent future app updates.
+
+Build the Android App Bundle recommended for Google Play:
 ```bash
 flutter build appbundle --release
 ```
 Output: `build/app/outputs/bundle/release/app-release.aab`
 
-### Signing
-A production release must be signed with a keystore owned and securely backed up by you. Configure `android/key.properties` and the release signing config in `android/app/build.gradle` before building. Never commit keystore files or passwords to source control. This archive intentionally does not contain a private signing key.
+To build a signed APK instead:
+```bash
+flutter build apk --release
+```
+Output: `build/app/outputs/flutter-apk/app-release.apk`
+
+Never commit keystore files or passwords to source control.
 
 ## Important before publishing
 This is a starter release package, not a certification that Google Play will approve the app. You must:

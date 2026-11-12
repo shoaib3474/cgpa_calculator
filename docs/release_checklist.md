@@ -9,8 +9,8 @@
 - [ ] Set unique application ID
 - [ ] Set version/build number
 - [ ] Set current Play-required target API
-- [ ] Create and securely back up upload/release keystore
-- [ ] Configure release signing
+- [ ] Securely back up the upload keystore and its passwords
+- [ ] Keep `android/key.properties` and `android/app/upload-keystore.jks` out of source control
 - [ ] Build signed AAB
 - [ ] Host privacy policy over HTTPS and replace placeholders
 - [ ] Capture real app screenshots
